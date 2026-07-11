@@ -1,0 +1,23 @@
+{
+  "name": "telnyx-test-automation",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "cy:run:firefox": "cypress run --browser firefox",
+    "cy:run:headless": "cypress run --browser chrome --headless",
+    "cy:run:report": "cypress run --reporter cypress-mochawesome-reporter"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "cypress": "^15.18.1",
+    "typescript": "^6.0.2",
+    "cypress-mochawesome-reporter": "^3.8.2"
+  }
+}
