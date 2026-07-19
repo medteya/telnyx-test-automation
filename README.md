@@ -29,7 +29,7 @@ This repository contains an automated end-to-end testing suite for the Telnyx we
    npm run cy:run:headless
    ```
 
-## Steps to Creating the Report
+## Steps to Generate Reports
 
 This project uses `cypress-mochawesome-reporter` to generate detailed test reports.
 

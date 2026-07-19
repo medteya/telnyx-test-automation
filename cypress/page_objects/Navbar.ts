@@ -1,6 +1,6 @@
 class Navbar {
   private get voiceAiPricingLink() {
-    return cy.contains("a", "Save up to 45%");
+    return cy.contains("a", "STT + TTS");
   }
 
   public openPricingMenu(): void {
