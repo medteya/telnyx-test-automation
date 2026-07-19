@@ -3,18 +3,25 @@ class ResourcesPage {
     cy.visit("/resources");
   }
 
-  public clickFirstArticle(): void {
-    cy.get("#ai-codecs-why-bit-rate-matters-for-media-0-_R_9cinqbsnpfjivb_")
+  private readonly popularArticlesContainer = ".glider-track";
+  private readonly articleLink = 'a[href*="/resources/"]';
+  private readonly productFilterLabel = "Filter by product";
+  private readonly contentTypeLabel = "Filter by content type";
+  private readonly resourcesUrlPart = "/resources/";
+
+  public clickFirstPopularArticle(): void {
+    cy.get(this.popularArticlesContainer)
+      .find(this.articleLink)
       .first()
       .click();
   }
   public verifyNavigatedToArticle(): void {
-    cy.url().should("include", "/resources/");
+    cy.url().should("include", this.resourcesUrlPart);
     cy.url().should("not.eq", "https://telnyx.com/resources");
   }
 
   public selectProductFilter(filterName: string): void {
-    cy.contains("span", "Filter by product")
+    cy.contains("span", this.productFilterLabel)
       .closest("div")
       .within(() => {
         cy.contains('[role="button"]', filterName).click();
@@ -22,7 +29,7 @@ class ResourcesPage {
   }
 
   public selectContentFilter(filterName: string): void {
-    cy.contains("span", "Filter by content type")
+    cy.contains("span", this.contentTypeLabel)
       .next()
       .find('[role="button"]')
       .contains(filterName, { matchCase: false })

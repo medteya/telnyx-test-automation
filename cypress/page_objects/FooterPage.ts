@@ -1,15 +1,16 @@
 class FooterPage {
+  private readonly homeUrl = "/";
+
   public visit(): void {
-    cy.visit("/");
+    cy.visit(this.homeUrl);
   }
 
-  public verifySocialLink(selector: string, domain: string): void {
-    cy.get(selector).should("have.attr", "href").and("include", domain);
+  public getSocialLink(selector: string) {
+    return cy.get(selector);
+  }
 
-    cy.get(selector)
-      .should("have.attr", "target", "_blank")
-      .and("have.attr", "rel")
-      .and("contain", "noreferrer");
+  public clickFooterLink(linkText: string): void {
+    cy.contains("a", linkText).click();
   }
 }
 

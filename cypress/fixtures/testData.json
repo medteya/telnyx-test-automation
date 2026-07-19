@@ -8,7 +8,9 @@
   "spanishTranslation": "Agentes de IA de voz",
 
   "urls": {
-    "voiceAiPricing": "/pricing/conversational-ai"
+    "voiceAiPricing": "/pricing/conversational-ai",
+    "aiGlossary": "https://telnyx.com/learn-ai",
+    "voiceAiAgents": "/products/voice-ai-agents"
   },
 
   "noResultsText": "No results for this filter",
@@ -22,5 +24,11 @@
     { "selector": "a[href*='facebook.com']", "domain": "facebook.com" },
     { "selector": "a[href*='linkedin.com']", "domain": "linkedin.com" },
     { "selector": "a:has(svg[aria-describedby='twitter'])", "domain": "x.com" }
-  ]
+  ],
+  "articles": {
+    "Mastering AI scalability for content efficiency": {
+      "url": "/learn-ai/ai-scalability",
+      "title": "Mastering AI scalability for content efficiency"
+    }
+  }
 }

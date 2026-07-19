@@ -1,27 +1,24 @@
 class ContactPage {
-  private get selectDropdown() {
-    return cy.get("#Reason_for_Contact__c");
-  }
-
-  private get submitButton() {
-    return cy.contains("button", "Submit");
-  }
-
-  private get firstNameError() {
-    return cy.get("#ValidMsgFirstName");
-  }
+  private readonly contactUrl = "/contact-us";
+  private readonly reasonDropdownSelector = "#Reason_for_Contact__c";
+  private readonly submitButtonText = "Submit";
+  private readonly firstNameErrorSelector = "#ValidMsgFirstName";
 
   public visit(): void {
-    cy.visit("/contact-us");
+    cy.visit(this.contactUrl);
   }
+
   public selectReason(value: string): void {
-    this.selectDropdown.select(value);
+    cy.get(this.reasonDropdownSelector).select(value);
   }
+
   public clickSubmit(): void {
-    this.submitButton.click();
+    cy.contains("button", this.submitButtonText).click();
   }
-  public verifyFirstNameError(expectedMessage: string): void {
-    this.firstNameError.should("be.visible").and("have.text", expectedMessage);
+
+  public getFirstNameError(): Cypress.Chainable {
+    return cy.get(this.firstNameErrorSelector);
   }
 }
+
 export default new ContactPage();

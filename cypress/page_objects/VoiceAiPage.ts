@@ -1,17 +1,22 @@
 class VoiceAiPage {
-  private get languageDropdown() {
-    return cy.get('button[aria-label="Select language"]').first();
-  }
+  private readonly voiceAiUrl = "/voice-ai";
+  private readonly languageDropdownSelector =
+    'button[aria-label="Select language"]';
+  private readonly languageOptionSelector = '[role="option"]';
+  private readonly bodySelector = "body";
 
   public visit(): void {
-    cy.visit("/voice-ai");
+    cy.visit(this.voiceAiUrl);
   }
+
   public selectLanguage(language: string): void {
-    this.languageDropdown.click();
-    cy.contains('[role="option"]', language).click();
+    cy.get(this.languageDropdownSelector).first().click();
+    cy.contains(this.languageOptionSelector, language).click();
   }
+
   public bodyContent(expectedText: string): void {
-    cy.get("body").should("contain.text", expectedText);
+    cy.get(this.bodySelector).should("contain.text", expectedText);
   }
 }
+
 export default new VoiceAiPage();

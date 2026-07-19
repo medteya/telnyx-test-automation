@@ -1,35 +1,37 @@
 class Widget {
-  private get widgetButton() {
-    return cy.get("button.relative.rounded-full", { includeShadowDom: true });
-  }
+  private readonly widgetButtonSelector = "button.relative.rounded-full";
+  private readonly closeButtonSelector = "span.cursor-pointer.rounded-full";
+  private readonly messageSelector = "p.text-base";
+  private readonly supportLinkText = "here";
+  private readonly expectedSupportHref =
+    "https://support.telnyx.com/en/articles/8020222-mission-control-portal-ai-chat-support";
+  private readonly widgetContainerSelector = ".widget-container";
 
-  private get closeButton() {
-    return cy.get("span.cursor-pointer.rounded-full", {
-      includeShadowDom: true,
-    });
-  }
+  private readonly shadowDomConfig = { includeShadowDom: true };
 
   public open(): void {
-    this.widgetButton.click();
+    cy.get(this.widgetButtonSelector, this.shadowDomConfig).click();
   }
-  public get widgetMessage() {
-    return cy.get("p.text-base", { includeShadowDom: true });
+
+  public getWidgetMessage(): Cypress.Chainable {
+    return cy.get(this.messageSelector, this.shadowDomConfig);
   }
+
   public verifySupportLink(): void {
-    cy.contains("a", "here", { includeShadowDom: true })
-      .should(
-        "have.attr",
-        "href",
-        "https://support.telnyx.com/en/articles/8020222-mission-control-portal-ai-chat-support",
-      )
+    cy.contains("a", this.supportLinkText, this.shadowDomConfig)
+      .should("have.attr", "href", this.expectedSupportHref)
       .and("have.attr", "target", "_blank");
   }
 
   public close(): void {
-    this.closeButton.click();
+    cy.get(this.closeButtonSelector, this.shadowDomConfig).click();
   }
+
   public verifyIsClosed(): void {
-    cy.get(".widget-container", { includeShadowDom: true }).should("not.exist");
+    cy.get(this.widgetContainerSelector, this.shadowDomConfig).should(
+      "not.exist",
+    );
   }
 }
+
 export default new Widget();

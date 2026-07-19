@@ -2,7 +2,7 @@
 
 ## Summary
 
-This repository contains an automated end-to-end testing suite for the Telnyx website. The framework is built using Cypress and TypeScript, implementing the Page Object Model (POM) for maximum maintainability and readability.
+This repository contains an automated end-to-end testing suite for the Telnyx website. The framework is built using Cypress, TypeScript, and Cucumber (Gherkin), implementing the Page Object Model (POM) for maximum maintainability and readability.
 
 ## Requirements
 
@@ -24,12 +24,12 @@ This repository contains an automated end-to-end testing suite for the Telnyx we
    ```bash
    npm run cy:open
    ```
-2. To run all tests in headless mode:
+2. To run all feature files in headless mode:
    ```bash
    npm run cy:run:headless
    ```
 
-## Steps to Creating the Report
+## Steps to Generate Reports
 
 This project uses `cypress-mochawesome-reporter` to generate detailed test reports.
 
