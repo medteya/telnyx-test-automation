@@ -1,13 +1,13 @@
-# Telnyx Test Automation Suite
+# Telnyx Test Automation Framework
 
-## Summary
+## Summary of Repo
 
-This repository contains an automated end-to-end testing suite for the Telnyx website. The framework is built using Cypress and TypeScript, implementing the Page Object Model (POM) for maximum maintainability and readability.
+End-to-end test automation framework built using **WebdriverIO**, **TypeScript**, and the **Page Object Model (POM)** design pattern. It includes multi-browser support, cross-platform headless execution, automated CI/CD pipeline integration via GitHub Actions, and detailed Allure reporting.
 
 ## Requirements
 
 - Node.js (v20 or higher recommended)
-- npm
+- npm (Node Package Manager)
 
 ## Steps to Install
 
@@ -15,26 +15,30 @@ This repository contains an automated end-to-end testing suite for the Telnyx we
 2. Open your terminal in the project root directory.
 3. Run the following command to install all dependencies:
    ```bash
-   npm install
+   npm install --legacy-peer-deps
    ```
 
 ## Steps to Launch
 
-1. To open the Cypress Test Runner (for interactive testing):
-   ```bash
-   npm run cy:open
-   ```
-2. To run all tests in headless mode:
-   ```bash
-   npm run cy:run:headless
-   ```
+- To run tests with visible browser UI (defaults to Chrome, or replace with your preferred browser script):
+  ```bash
+  npm run test:chrome
+  ```
+- To run tests in headless mode (defaults to Chrome, or replace with your preferred browser script):
+  ```bash
+  npm run test:chrome:headless
+  ```
 
 ## Steps to Generate Reports
 
-This project uses `cypress-mochawesome-reporter` to generate detailed test reports.
+Run your test suite (which automatically cleans old results and generates new ones via lifecycle hooks):
 
-1. Run the report generation script:
-   ```bash
-   npm run cy:run:report
-   ```
-2. Once the execution completes, the report will be available in the `/cypress/reports` directory. Open `index.html` in your browser to view the results.
+```bash
+npm run test
+```
+
+Or generate the report manually from existing test results using:
+
+```bash
+npm run allure:open
+```

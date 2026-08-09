@@ -1,0 +1,67 @@
+{
+  "contact": {
+    "support": "Support",
+    "sales": "Sales Inquiry",
+    "errorMessage": "This field is required."
+  },
+
+  "spanishTranslation": "Agentes de IA de voz",
+
+  "urls": {
+    "voiceApiPricing": "/pricing/voice-api",
+    "aiGlossary": "https://telnyx.com/learn-ai",
+    "voiceAiAgents": "/products/voice-ai-agents",
+    "amazonConnect": "https://telnyx.com/amazon-connect-alternative-why-telnyx-is-a-smarter-choice",
+    "networkPage": "https://telnyx.com/our-network",
+    "vapiPageUrl": "https://telnyx.com/the-best-vapi-alternative",
+    "expectedDocUrl": "https://developers.telnyx.com/docs/overview",
+    "dataPrivacyPageUrl": "https://telnyx.com/data-privacy",
+    "dataTransferImpactUrl": "https://telnyx.com/data-transfer-impact-assessment"
+  },
+
+  "noResultsText": "No results for this filter",
+
+  "widgetMessage": "Hello! I can help troubleshoot your account issues with heavy thinking and deep reasoning.",
+  "expectedLinks": [
+    "https://support.telnyx.com/en/articles/8020222-mission-control-portal-ai-chat-support-assistant"
+  ],
+
+  "socialLinks": [
+    { "selector": "a[href*='facebook.com']", "domain": "facebook.com" },
+    { "selector": "a[href*='linkedin.com']", "domain": "linkedin.com" },
+    { "selector": "a:has(svg[aria-describedby='twitter'])", "domain": "x.com" }
+  ],
+
+  "sectionHeading": "Compare our features against Amazon Connect",
+  "featuresToExpand": [
+    "Call routing",
+    "AI integration",
+    "Global reach",
+    "Reliability",
+    "Number management",
+    "Latency",
+    "Support"
+  ],
+  "networkFilters": {
+    "service": "Two-way SMS",
+    "region": "Asia"
+  },
+  "mapMarker": "Thailand",
+
+  "countryName": "Canada",
+  "categories": ["Voice", "SMS", "Phone numbers"],
+  "services": [
+    "Inbound",
+    "Local outbound",
+    "Intl outbound",
+    "Porting",
+    "PSTN replacement",
+    "Emergency",
+    "1-way SMS",
+    "2-way SMS",
+    "Geographic",
+    "Toll-free",
+    "Mobile",
+    "National"
+  ]
+}
