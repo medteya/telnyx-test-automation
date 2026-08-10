@@ -20,13 +20,13 @@ End-to-end test automation framework built using **WebdriverIO**, **TypeScript**
 
 ## Steps to Launch
 
-- To run tests with visible browser UI (defaults to Chrome, or replace with your preferred browser script):
+- To run tests with visible browser UI (defaults to Microsoft Edge, or replace with your preferred browser script):
   ```bash
-  npm run test:chrome
+  npm run test:edge
   ```
-- To run tests in headless mode (defaults to Chrome, or replace with your preferred browser script):
+- To run tests in headless mode (defaults to Microsoft Edge, or replace with your preferred browser script):
   ```bash
-  npm run test:chrome:headless
+  npm run test:edge:headless
   ```
 
 ## Steps to Generate Reports

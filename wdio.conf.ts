@@ -7,9 +7,16 @@ export const config: WebdriverIO.Config = {
 
   capabilities: [
     {
-      browserName: "MicrosoftEdge",
-      "ms:edgeOptions": {
-        args: ["--start-maximized"],
+      browserName: "chrome",
+      "goog:chromeOptions": {
+        binary: "/usr/bin/chromium",
+        args: [
+          "--headless=new",
+          "--no-sandbox",
+          "--disable-dev-shm-usage",
+          "--disable-gpu",
+          "--window-size=1920,1080",
+        ],
       },
     },
   ],
