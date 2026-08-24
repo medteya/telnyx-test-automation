@@ -14,17 +14,15 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "20"
+      - name: Build Docker Image
+        run: docker build -t webdriverio-tests .
 
-      - name: Install Dependencies
-        run: npm install --legacy-peer-deps
-
-      - name: Run WebdriverIO Tests (Headless Chrome)
-        run: npm run test:chrome:headless
-        continue-on-error: true # Keeps pipeline running to generate reports even if a test fails
+      - name: Run WebdriverIO Tests in Docker
+        run: |
+          docker run --rm \
+            -v ${PWD}/allure-results:/app/allure-results \
+            webdriverio-tests npm run test:chrome:headless
+        continue-on-error: true
 
       - name: Generate Allure Report
         run: npm run allure:generate
