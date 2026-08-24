@@ -17,15 +17,13 @@ jobs:
       - name: Build Docker Image
         run: docker build -t webdriverio-tests .
 
-      - name: Run WebdriverIO Tests in Docker
+      - name: Run WebdriverIO Tests and Generate Allure Report in Docker
         run: |
           docker run --rm \
             -v ${PWD}/allure-results:/app/allure-results \
-            webdriverio-tests npm run test:chrome:headless
+            -v ${PWD}/allure-report:/app/allure-report \
+            webdriverio-tests sh -c "npm run test:chrome:headless || true; npm run allure:generate"
         continue-on-error: true
-
-      - name: Generate Allure Report
-        run: npm run allure:generate
 
       - name: Upload Allure Report Artifact
         uses: actions/upload-artifact@v4
